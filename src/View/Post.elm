@@ -1,7 +1,7 @@
 module View.Post exposing (viewHeader, viewReply, viewTopPost)
 
+import Glowfic.Route
 import GlowficApi.Types exposing (Character, Icon, PostDetails, Reply, User)
-import GlowficRoute
 import Html exposing (Attribute, Html)
 import Html.Attributes
 import Html.Parser
@@ -17,7 +17,7 @@ viewHeader attrs post =
         [ Html.div
             [ Html.Attributes.class "subject" ]
             [ Html.a
-                [ Html.Attributes.href (GlowficRoute.post post.id) ]
+                [ Html.Attributes.href (Glowfic.Route.post post.id) ]
                 [ Html.text post.subject ]
             ]
         , case post.description of
@@ -74,7 +74,7 @@ viewTopPost attrs post =
             }
         , Html.div
             [ Html.Attributes.class "content" ]
-            (viewPermalink (GlowficRoute.post (Id.for post))
+            (viewPermalink (Glowfic.Route.post (Id.for post))
                 :: viewContent post
             )
         ]
@@ -87,7 +87,7 @@ viewReply attrs reply =
         [ viewCharacter reply
         , Html.div
             [ Html.Attributes.class "content" ]
-            (viewPermalink (GlowficRoute.reply (Id.for reply))
+            (viewPermalink (Glowfic.Route.reply (Id.for reply))
                 :: viewContent reply
             )
         ]
@@ -124,7 +124,7 @@ viewIcon : Icon -> Html msg
 viewIcon { id, url } =
     Html.a
         [ Html.Attributes.class "icon"
-        , Html.Attributes.href ("https://glowfic.com/icons/" ++ Id.toString id)
+        , Html.Attributes.href (Glowfic.Route.icon id)
         ]
         [ Html.img [ Html.Attributes.src (Url.toString url) ] []
         ]
@@ -137,7 +137,7 @@ viewNames reply =
         ]
         [ viewCharacterNames reply
         , Html.a
-            [ Html.Attributes.href ("https://glowfic.com/users/" ++ Id.toString reply.user.id)
+            [ Html.Attributes.href (Glowfic.Route.user reply.user.id)
             , Html.Attributes.class "username"
             ]
             [ Html.p [] [ Html.text reply.user.username ]
@@ -155,7 +155,7 @@ viewCharacterNames reply =
             Html.div
                 [ Html.Attributes.class "character-name" ]
                 [ Html.a
-                    [ Html.Attributes.href ("https://glowfic.com/characters/" ++ Id.toString character.id)
+                    [ Html.Attributes.href (Glowfic.Route.character character.id)
                     ]
                     [ Html.p [] [ Html.text character.name ] ]
                 , case character.screenname of

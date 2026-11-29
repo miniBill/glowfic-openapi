@@ -1,12 +1,11 @@
 module Id exposing
-    ( Id, for, toInt, toString, unsafe
+    ( Id, for, toInt, toString, unsafe, codec
     , AliasId, BoardId, BookmarkId, CharacterId, GalleryId, IconId, PostId, ReplyId, SectionId, TagId, TemplateId, UserId
-    , codec
     )
 
 {-|
 
-@docs Id, for, toInt, toString, unsafe
+@docs Id, for, toInt, toString, unsafe, codec
 @docs AliasId, BoardId, BookmarkId, CharacterId, GalleryId, IconId, PostId, ReplyId, SectionId, TagId, TemplateId, UserId
 
 -}

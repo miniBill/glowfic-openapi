@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "automatically created by": "elm-review suppress",
+  "learn more": "elm-review suppress --help",
+  "suppressions": [
+    { "count": 4, "filePath": "src/Monad.elm" },
+    { "count": 3, "filePath": "src/GlowficApi/Extra.elm" },
+    { "count": 1, "filePath": "app/Effect.elm" },
+    { "count": 1, "filePath": "src/Glowfic/Utils.elm" },
+    { "count": 1, "filePath": "src/Id.elm" },
+    { "count": 1, "filePath": "src/Monad/Do.elm" },
+    { "count": 1, "filePath": "src/Parser/Extra.elm" }
+  ]
+}

@@ -94,6 +94,7 @@ go ids acc =
                         |> Monad.andThen
                             (\( post, replies ) ->
                                 let
+                                    newIds : List (Id PostId)
                                     newIds =
                                         (post.content :: List.map .content replies)
                                             |> List.filterMap findLink
@@ -215,13 +216,20 @@ findPostLink node =
                 "a" ->
                     List.Extra.findMap
                         (\( attrName, attrValue ) ->
-                            if attrName == "href" && String.startsWith "https://glowfic.com/posts/" attrValue then
-                                String.dropLeft (String.length "https://glowfic.com/posts/") attrValue
-                                    |> String.toInt
-                                    |> Maybe.map Id.unsafe
+                            case
+                                attrName
+                            of
+                                "href" ->
+                                    if String.startsWith "https://glowfic.com/posts/" attrValue then
+                                        String.dropLeft (String.length "https://glowfic.com/posts/") attrValue
+                                            |> String.toInt
+                                            |> Maybe.map Id.unsafe
 
-                            else
-                                Nothing
+                                    else
+                                        Nothing
+
+                                _ ->
+                                    Nothing
                         )
                         attrs
 

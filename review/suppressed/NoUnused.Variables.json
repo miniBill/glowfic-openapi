@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "automatically created by": "elm-review suppress",
+  "learn more": "elm-review suppress --help",
+  "suppressions": [
+    { "count": 1, "filePath": "app/ErrorPage.elm" },
+    { "count": 1, "filePath": "src/View/Post.elm" }
+  ]
+}

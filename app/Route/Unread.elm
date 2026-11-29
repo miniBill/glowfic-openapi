@@ -2,20 +2,19 @@ module Route.Unread exposing (ActionData, Data, Model, Msg, RouteParams, route)
 
 import BackendTask exposing (BackendTask)
 import FatalError exposing (FatalError)
+import Glowfic.Route
 import GlowficApi.Extra
 import GlowficApi.Types exposing (PostSummary)
 import Head
 import Head.Seo as Seo
 import Html exposing (Html)
 import Html.Attributes
-import Id
 import Monad
 import Pages.Url
 import PagesMsg exposing (PagesMsg)
 import RouteBuilder exposing (App, StatelessRoute)
 import Shared
 import Time
-import Url.Builder
 import UrlPath
 import View exposing (View)
 
@@ -86,14 +85,7 @@ sortFunction post =
 viewUnread : PostSummary -> List (Html msg)
 viewUnread post =
     [ Html.a
-        [ Html.Attributes.href
-            (Url.Builder.crossOrigin "https://glowfic.com"
-                [ "posts"
-                , Id.toString post.id
-                ]
-                [ Url.Builder.string "page" "unread" ]
-                ++ "#unread"
-            )
+        [ Html.Attributes.href (Glowfic.Route.postUnread post.id)
         ]
         [ Html.text post.subject ]
     ]

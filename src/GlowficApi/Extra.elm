@@ -1,8 +1,8 @@
 module GlowficApi.Extra exposing (getAllBoardsIdPosts, getBoard, getCharacter, getPost, getUnread)
 
 import GlowficApi.Api
-import GlowficApi.Types exposing (CharacterDetails, PostDetails, PostSummary, Reply)
-import Id exposing (BoardId, CharacterId, Id, PostId, SectionId)
+import GlowficApi.Types exposing (Board, CharacterDetails, PostDetails, PostSummary, Reply)
+import Id exposing (BoardId, CharacterId, Id, PostId)
 import Monad exposing (Monad)
 
 
@@ -89,14 +89,7 @@ getPost id =
             )
 
 
-getBoard :
-    Id BoardId
-    ->
-        Monad
-            { id : Id BoardId
-            , name : String
-            , board_sections : List { id : Id SectionId, name : String, order : Int }
-            }
+getBoard : Id BoardId -> Monad Board
 getBoard id =
     Monad.getRefreshingIf (\_ -> True)
         ("getBoard " ++ Id.toString id)

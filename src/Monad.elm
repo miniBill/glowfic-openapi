@@ -256,46 +256,40 @@ sleepAndLog milliseconds =
 durationToString : Duration -> String
 durationToString duration =
     let
-        milliseconds : Int
-        milliseconds =
-            round (Duration.inMilliseconds duration)
+        floorString : Float -> String
+        floorString q =
+            String.fromInt (floor q)
 
-        day : Int
-        day =
-            24 * hour
-
-        hour : Int
-        hour =
-            60 * minute
-
-        minute : Int
-        minute =
-            60 * second
-
-        second : Int
-        second =
-            1000
+        pad : Int -> Int -> String
+        pad i v =
+            String.padLeft i '0' (String.fromInt v)
     in
-    if milliseconds >= day * 10 then
-        String.fromInt (milliseconds // day) ++ "d"
-
-    else if milliseconds >= day then
-        String.fromInt (milliseconds // day) ++ "d " ++ String.padLeft 2 '0' (String.fromInt (milliseconds // hour |> modBy 24)) ++ "h"
-
-    else if milliseconds >= hour then
-        String.fromInt (milliseconds // hour) ++ "h " ++ String.padLeft 2 '0' (String.fromInt (milliseconds // minute |> modBy 60)) ++ "m"
-
-    else if milliseconds >= minute then
-        String.fromInt (milliseconds // minute) ++ "m " ++ String.padLeft 2 '0' (String.fromInt (milliseconds // second |> modBy 60)) ++ "s"
-
-    else if milliseconds >= 10 * second then
-        String.fromInt (milliseconds // second) ++ "." ++ String.padLeft 1 '0' (String.fromInt ((milliseconds |> modBy 1000) // 100)) ++ "s"
-
-    else if milliseconds >= second then
-        String.fromInt (milliseconds // second) ++ "." ++ String.padLeft 3 '0' (String.fromInt (milliseconds |> modBy 1000)) ++ "s"
+    if duration |> Quantity.greaterThanOrEqualTo (Duration.days 10) then
+        floorString (Duration.inDays duration) ++ "d"
 
     else
-        String.fromInt milliseconds ++ "ms"
+        let
+            milliseconds : Int
+            milliseconds =
+                round (Duration.inMilliseconds duration)
+        in
+        if duration |> Quantity.greaterThanOrEqualTo Duration.day then
+            floorString (Duration.inDays duration) ++ "d " ++ pad 2 (milliseconds // 3600000 |> modBy 24) ++ "h"
+
+        else if duration |> Quantity.greaterThanOrEqualTo Duration.hour then
+            floorString (Duration.inHours duration) ++ "h " ++ pad 2 (milliseconds // 60000 |> modBy 60) ++ "m"
+
+        else if duration |> Quantity.greaterThanOrEqualTo Duration.minute then
+            floorString (Duration.inMinutes duration) ++ "m " ++ pad 2 (milliseconds // 1000 |> modBy 60) ++ "s"
+
+        else if duration |> Quantity.greaterThanOrEqualTo (Duration.seconds 10) then
+            floorString (Duration.inSeconds duration) ++ "." ++ pad 1 (milliseconds // 100 |> modBy 10) ++ "s"
+
+        else if duration |> Quantity.greaterThanOrEqualTo Duration.second then
+            floorString (Duration.inSeconds duration) ++ "." ++ pad 3 (milliseconds |> modBy 1000) ++ "s"
+
+        else
+            String.fromInt milliseconds ++ "ms"
 
 
 getRefreshingIf :
