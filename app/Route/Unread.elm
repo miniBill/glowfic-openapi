@@ -16,6 +16,7 @@ import RouteBuilder exposing (App, StatelessRoute)
 import SeqDict exposing (SeqDict)
 import Shared
 import Time
+import Url.Builder
 import UrlPath
 import View exposing (View)
 
@@ -85,7 +86,18 @@ sortFunction post =
 
 viewUnread : PostSummary -> List (Html.Html msg)
 viewUnread post =
-    [ Html.span [] [ Html.text post.subject ] ]
+    [ Html.a
+        [ Html.Attributes.href
+            (Url.Builder.crossOrigin "https://glowfic.com"
+                [ "posts"
+                , Id.toString post.id
+                ]
+                [ Url.Builder.string "page" "unread" ]
+                ++ "#unread"
+            )
+        ]
+        [ Html.text post.subject ]
+    ]
 
 
 head : App Data ActionData RouteParams -> List Head.Tag
