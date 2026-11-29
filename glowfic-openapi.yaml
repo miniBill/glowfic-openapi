@@ -654,6 +654,27 @@ paths:
                   description: Subject search term
                   schema:
                       type: string
+                - name: unread
+                  in: query
+                  description: If true, returns only posts with content the current user has not read, as on the Unread page (excluding posts and continuities the user has hidden from it). Requires authentication.
+                  schema:
+                      type: boolean
+                - name: opened
+                  in: query
+                  description: Only used when unread is true. If true, returns only unread posts the user has opened before; if false, also returns posts the user has never opened. Defaults to the user’s ‘Display opened threads only’ preference, as on the Unread page.
+                  schema:
+                      type: boolean
+                - name: page
+                  in: query
+                  description: Page in results (25 per page)
+                  schema:
+                      type: integer
+                - name: Authorization
+                  in: header
+                  description: >-
+                      Authorization token for a user in the format "Authorization" : "Bearer [token]". Required only when owed, favorites or unread is true.
+                  schema:
+                      type: string
             responses:
                 "200":
                     description: ok
