@@ -212,15 +212,6 @@ paths:
                 Create a bookmark for the current user at a reply. If one already
                 exists, update it.
             operationId: post_bookmarks
-            parameters:
-                - name: Authorization
-                  in: header
-                  description: >-
-                      Authorization token for a user in the format "Authorization" :
-                      "Bearer [token]"
-                  required: true
-                  schema:
-                      type: string
             requestBody:
                 content:
                     application/json:
@@ -267,14 +258,6 @@ paths:
                   schema:
                       type: integer
                       format: Id BookmarkId
-                - name: Authorization
-                  in: header
-                  description: >-
-                      Authorization token for a user in the format "Authorization" :
-                      "Bearer [token]"
-                  required: true
-                  schema:
-                      type: string
             responses:
                 "200":
                     description: Successful operation
@@ -301,14 +284,6 @@ paths:
                   schema:
                       type: integer
                       format: Id BookmarkId
-                - name: Authorization
-                  in: header
-                  description: >-
-                      Authorization token for a user in the format "Authorization" :
-                      "Bearer [token]"
-                  required: true
-                  schema:
-                      type: string
             requestBody:
                 content:
                     application/json:
@@ -669,21 +644,21 @@ paths:
                   description: Page in results (25 per page)
                   schema:
                       type: integer
-                - name: Authorization
-                  in: header
-                  description: >-
-                      Authorization token for a user in the format "Authorization" : "Bearer [token]". Required only when owed, favorites or unread is true.
-                  schema:
-                      type: string
             responses:
                 "200":
                     description: ok
                     content:
                         application/json:
                             schema:
-                                type: array
-                                items:
-                                    $ref: "#/components/schemas/PostSummary"
+                                type: object
+                                required:
+                                    - results
+                                properties:
+                                    results:
+                                        nullable: false
+                                        type: array
+                                        items:
+                                            $ref: "#/components/schemas/PostSummary"
                     headers:
                         link:
                             description: Links to other pages
@@ -732,14 +707,6 @@ paths:
                   schema:
                       type: integer
                       format: Id PostId
-                - name: Authorization
-                  in: header
-                  description: >-
-                      Authorization token for a user in the format "Authorization" :
-                      "Bearer [token]"
-                  required: true
-                  schema:
-                      type: string
             requestBody:
                 content:
                     application/json:
@@ -1379,6 +1346,7 @@ components:
                 - active
                 - complete
                 - abandoned
+                - hiatus
 
         User:
             type: object

@@ -1,5 +1,6 @@
-module GlowficApi.Extra exposing (getAllBoardsIdPosts, getBoard, getCharacter, getPost)
+module GlowficApi.Extra exposing (getAllBoardsIdPosts, getBoard, getCharacter, getPost, getUnread)
 
+import BackendTask exposing (BackendTask)
 import GlowficApi.Api
 import GlowficApi.Types exposing (CharacterDetails, PostDetails, PostSummary, Reply)
 import Id exposing (BoardId, CharacterId, Id, PostId, SectionId)
@@ -18,6 +19,47 @@ getCharacter id =
             , post_id = Nothing
             }
         }
+
+
+getUnread : Monad (List PostSummary)
+getUnread =
+    let
+        perPage : Int
+        perPage =
+            25
+
+        getPage : Int -> Monad { results : List PostSummary }
+        getPage page =
+            Monad.getRefreshingIf (\_ -> False)
+                ("getUnread - page " ++ String.fromInt page)
+                GlowficApi.Api.getPostsRecord
+                { params =
+                    { q = Nothing
+                    , page = Just page
+                    , unread = Just True
+                    , opened = Just True
+                    }
+                }
+
+        go : Int -> List (List PostSummary) -> Monad (List (List PostSummary))
+        go page acc =
+            getPage page
+                |> Monad.andThen
+                    (\{ results } ->
+                        if List.isEmpty results then
+                            Monad.succeed acc
+
+                        else
+                            go (page + 1) (results :: acc)
+                    )
+    in
+    go 1 []
+        |> Monad.map
+            (\results ->
+                results
+                    |> List.reverse
+                    |> List.concat
+            )
 
 
 getPost : Id PostId -> Monad ( PostDetails, List Reply )
