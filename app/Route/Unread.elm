@@ -6,14 +6,13 @@ import GlowficApi.Extra
 import GlowficApi.Types exposing (PostSummary)
 import Head
 import Head.Seo as Seo
-import Html
+import Html exposing (Html)
 import Html.Attributes
-import Id exposing (Id, PostId)
+import Id
 import Monad
 import Pages.Url
 import PagesMsg exposing (PagesMsg)
 import RouteBuilder exposing (App, StatelessRoute)
-import SeqDict exposing (SeqDict)
 import Shared
 import Time
 import Url.Builder
@@ -84,7 +83,7 @@ sortFunction post =
         |> negate
 
 
-viewUnread : PostSummary -> List (Html.Html msg)
+viewUnread : PostSummary -> List (Html msg)
 viewUnread post =
     [ Html.a
         [ Html.Attributes.href
@@ -116,11 +115,6 @@ head _ =
         , title = "elm-pages is running"
         }
         |> Seo.website
-
-
-rootPost : Id PostId
-rootPost =
-    Id.unsafe 47527
 
 
 data : BackendTask FatalError Data

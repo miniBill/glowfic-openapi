@@ -1,6 +1,5 @@
 module GlowficApi.Extra exposing (getAllBoardsIdPosts, getBoard, getCharacter, getPost, getUnread)
 
-import BackendTask exposing (BackendTask)
 import GlowficApi.Api
 import GlowficApi.Types exposing (CharacterDetails, PostDetails, PostSummary, Reply)
 import Id exposing (BoardId, CharacterId, Id, PostId, SectionId)
@@ -24,10 +23,6 @@ getCharacter id =
 getUnread : Monad (List PostSummary)
 getUnread =
     let
-        perPage : Int
-        perPage =
-            25
-
         getPage : Int -> Monad { results : List PostSummary }
         getPage page =
             Monad.getRefreshingIf (\_ -> False)
