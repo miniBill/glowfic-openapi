@@ -1,0 +1,31 @@
+body {
+    background-color: #211e2f;
+    color: white;
+    padding: 8px;
+    font-family: Helvetica, Arial, Verdana, sans-serif;
+}
+
+#table {
+    display: grid;
+    grid-template-columns: auto auto auto;
+}
+
+#table > * {
+    padding: 8px;
+}
+
+#table > *:nth-child(6n + 1),
+#table > *:nth-child(6n + 2),
+#table > *:nth-child(6n + 3) {
+    background-color: #31323b;
+}
+
+#table > *:nth-child(6n + 4),
+#table > *:nth-child(6n + 5),
+#table > *:nth-child(6n + 6) {
+    background-color: #25262e;
+}
+
+#table > .header {
+    background-color: #131937;
+}

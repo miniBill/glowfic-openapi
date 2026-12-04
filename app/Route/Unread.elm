@@ -14,7 +14,6 @@ import Pages.Url
 import PagesMsg exposing (PagesMsg)
 import RouteBuilder exposing (App, StatelessRoute)
 import Shared
-import Time
 import UrlPath
 import View exposing (View)
 
@@ -52,34 +51,26 @@ view : App Data ActionData {} -> Shared.Model -> View (PagesMsg ())
 view app _ =
     { title = "Unread"
     , body =
-        [ Html.node "style" [] [ Html.text style ]
+        [ Html.node "link" [ Html.Attributes.rel "stylesheet", Html.Attributes.href "/unread.css" ] []
         , app.data
             |> List.sortBy sortFunction
             |> List.concatMap viewUnread
-            |> Html.div
-                [ Html.Attributes.style "display" "grid"
-                , Html.Attributes.style "grid-template-columns" "auto"
+            |> (++)
+                [ Html.span [ Html.Attributes.class "header" ] [ Html.text "Thread" ]
+                , Html.span [ Html.Attributes.class "header" ] [ Html.text "Replies" ]
+                , Html.span [ Html.Attributes.class "header" ] [ Html.text "Unread" ]
                 ]
+            |> Html.div [ Html.Attributes.id "table" ]
         ]
     }
 
 
-style : String
-style =
-    """
-    body {
-        background-color: #211e2f;
-        color:white;
-        padding: 8px;
-    }
-    """
-
-
-sortFunction : PostSummary -> Int
+sortFunction : PostSummary -> ( Float, Int )
 sortFunction post =
-    post.tagged_at
-        |> Time.posixToMillis
-        |> negate
+    ( toFloat (Maybe.withDefault 0 post.num_unread_replies)
+        / toFloat post.num_replies
+    , post.num_replies
+    )
 
 
 viewUnread : PostSummary -> List (Html msg)
@@ -87,7 +78,19 @@ viewUnread post =
     [ Html.a
         [ Html.Attributes.href (Glowfic.Route.postUnread post.id)
         ]
-        [ Html.text post.subject ]
+        [ Html.img [ Html.Attributes.src "https://dhtmoj33sf3e0.cloudfront.net/assets/icons/bullet_go-42ac6f786e6d496d709f623229ca9737992f2a39cc60250a598b337680d54beb.png" ] []
+        , Html.text (" " ++ post.subject)
+        ]
+    , post.num_replies
+        |> String.fromInt
+        |> Html.text
+        |> List.singleton
+        |> Html.span []
+    , Maybe.map String.fromInt post.num_unread_replies
+        |> Maybe.withDefault ""
+        |> Html.text
+        |> List.singleton
+        |> Html.span []
     ]
 
 

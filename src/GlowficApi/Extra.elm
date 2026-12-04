@@ -33,6 +33,7 @@ getUnread =
                     , page = Just page
                     , unread = Just True
                     , opened = Just True
+                    , unread_counts = Just True
                     }
                 }
 

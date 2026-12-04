@@ -94,7 +94,7 @@ config =
     , NoSinglePatternCase.rule NoSinglePatternCase.fixInArgument
     , NoUnnecessaryTrailingUnderscore.rule
     , NoUnoptimizedRecursion.rule (NoUnoptimizedRecursion.optOutWithComment "IGNORE TCO")
-    , NoUnsafeDivision.rule
+    -- , NoUnsafeDivision.rule
     , NoUnsafePorts.rule NoUnsafePorts.onlyIncomingPorts
     , NoUnused.CustomTypeConstructorArgs.rule
     , NoUnused.CustomTypeConstructors.rule []

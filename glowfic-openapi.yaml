@@ -644,6 +644,11 @@ paths:
                   description: Page in results (25 per page)
                   schema:
                       type: integer
+                - name: unread_counts
+                  in: query
+                  description: "If true, each post also has `num_unread_replies`: how many of its `num_replies` were written since the current user last read it. All of them if the user has never opened the post (or marked its continuity read). Not included when min is given. Requires authentication."
+                  schema:
+                      type: boolean
             responses:
                 "200":
                     description: ok
@@ -1299,6 +1304,8 @@ components:
                         $ref: "#/components/schemas/User"
                     minLength: 1
                 num_replies:
+                    type: integer
+                num_unread_replies:
                     type: integer
             required:
                 - id
