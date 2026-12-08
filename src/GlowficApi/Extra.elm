@@ -25,7 +25,7 @@ getUnread =
     let
         getPage : Int -> Monad { results : List PostSummary }
         getPage page =
-            Monad.getRefreshingIf (\_ -> False)
+            Monad.getRefreshingIf (\_ -> True)
                 ("getUnread - page " ++ String.fromInt page)
                 GlowficApi.Api.getPostsRecord
                 { params =
